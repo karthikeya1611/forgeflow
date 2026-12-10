@@ -1,0 +1,557 @@
+{
+  "step": "Step 1 - Group-Isolated Baseline Evaluation",
+  "v120_compatibility": {
+    "compatible": true,
+    "load_time_ms": 996.0,
+    "batch_2717_infer_ms": 12325.61,
+    "single_item_median_ms": 3.78,
+    "single_item_p95_ms": 10.92
+  },
+  "v120_leakage_note": {
+    "group_test_total": 2717,
+    "group_test_rows_seen_in_orig_train_id": 2175,
+    "group_test_rows_with_commit_seen_in_orig_train": 2529,
+    "group_test_strictly_unseen_rows": 188,
+    "note": "Existing v1.2.0 was trained on original train.parquet, so ~80% of group_isolated/test rows were in its training corpus. Unseen-subset and freshly retrained group-isolated baselines provide true out-of-sample measurements."
+  },
+  "v120_on_full_group_test_inflated_in_sample": {
+    "n": 2717,
+    "accuracy": 0.7851,
+    "insecure_precision": 0.7401,
+    "insecure_recall": 0.8142,
+    "insecure_f1": 0.7754,
+    "macro_f1": 0.7847,
+    "weighted_f1": 0.7855,
+    "roc_auc": 0.8724,
+    "pr_auc": 0.862,
+    "brier_score": 0.1615,
+    "log_loss": 0.4964,
+    "confusion_matrix": {
+      "tn": 1125,
+      "fp": 354,
+      "fn": 230,
+      "tp": 1008,
+      "matrix": [
+        [
+          1125,
+          354
+        ],
+        [
+          230,
+          1008
+        ]
+      ]
+    },
+    "by_project": {
+      "FFmpeg": {
+        "n": 967,
+        "accuracy": 0.7704,
+        "insecure_precision": 0.7285,
+        "insecure_recall": 0.8763,
+        "insecure_f1": 0.7956,
+        "macro_f1": 0.7669,
+        "weighted_f1": 0.7675,
+        "roc_auc": 0.865,
+        "pr_auc": 0.8741,
+        "brier_score": 0.1674,
+        "log_loss": 0.5097,
+        "confusion_matrix": {
+          "tn": 313,
+          "fp": 161,
+          "fn": 61,
+          "tp": 432,
+          "matrix": [
+            [
+              313,
+              161
+            ],
+            [
+              61,
+              432
+            ]
+          ]
+        }
+      },
+      "qemu": {
+        "n": 1750,
+        "accuracy": 0.7931,
+        "insecure_precision": 0.749,
+        "insecure_recall": 0.7732,
+        "insecure_f1": 0.7609,
+        "macro_f1": 0.7893,
+        "weighted_f1": 0.7935,
+        "roc_auc": 0.8739,
+        "pr_auc": 0.8541,
+        "brier_score": 0.1583,
+        "log_loss": 0.4891,
+        "confusion_matrix": {
+          "tn": 812,
+          "fp": 193,
+          "fn": 169,
+          "tp": 576,
+          "matrix": [
+            [
+              812,
+              193
+            ],
+            [
+              169,
+              576
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "v120_on_strictly_unseen_group_test_subset": {
+    "n": 188,
+    "accuracy": 0.5266,
+    "insecure_precision": 0.5882,
+    "insecure_recall": 0.5607,
+    "insecure_f1": 0.5742,
+    "macro_f1": 0.5206,
+    "weighted_f1": 0.528,
+    "roc_auc": 0.5454,
+    "pr_auc": 0.6422,
+    "brier_score": 0.2626,
+    "log_loss": 0.7224,
+    "confusion_matrix": {
+      "tn": 39,
+      "fp": 42,
+      "fn": 47,
+      "tp": 60,
+      "matrix": [
+        [
+          39,
+          42
+        ],
+        [
+          47,
+          60
+        ]
+      ]
+    },
+    "by_project": {
+      "FFmpeg": {
+        "n": 93,
+        "accuracy": 0.5484,
+        "insecure_precision": 0.5606,
+        "insecure_recall": 0.74,
+        "insecure_f1": 0.6379,
+        "macro_f1": 0.519,
+        "weighted_f1": 0.5279,
+        "roc_auc": 0.573,
+        "pr_auc": 0.6605,
+        "brier_score": 0.2519,
+        "log_loss": 0.696,
+        "confusion_matrix": {
+          "tn": 14,
+          "fp": 29,
+          "fn": 13,
+          "tp": 37,
+          "matrix": [
+            [
+              14,
+              29
+            ],
+            [
+              13,
+              37
+            ]
+          ]
+        }
+      },
+      "qemu": {
+        "n": 95,
+        "accuracy": 0.5053,
+        "insecure_precision": 0.6389,
+        "insecure_recall": 0.4035,
+        "insecure_f1": 0.4946,
+        "macro_f1": 0.505,
+        "weighted_f1": 0.503,
+        "roc_auc": 0.5559,
+        "pr_auc": 0.6755,
+        "brier_score": 0.273,
+        "log_loss": 0.7482,
+        "confusion_matrix": {
+          "tn": 25,
+          "fp": 13,
+          "fn": 34,
+          "tp": 23,
+          "matrix": [
+            [
+              25,
+              13
+            ],
+            [
+              34,
+              23
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "dummy_most_frequent": {
+    "validation": {
+      "n": 2717,
+      "accuracy": 0.5444,
+      "insecure_precision": 0.0,
+      "insecure_recall": 0.0,
+      "insecure_f1": 0.0,
+      "macro_f1": 0.3525,
+      "weighted_f1": 0.3837,
+      "roc_auc": 0.5,
+      "pr_auc": 0.4556,
+      "brier_score": 0.4556,
+      "log_loss": 7.3442,
+      "confusion_matrix": {
+        "tn": 1479,
+        "fp": 0,
+        "fn": 1238,
+        "tp": 0,
+        "matrix": [
+          [
+            1479,
+            0
+          ],
+          [
+            1238,
+            0
+          ]
+        ]
+      },
+      "by_project": {
+        "FFmpeg": {
+          "n": 967,
+          "accuracy": 0.4902,
+          "insecure_precision": 0.0,
+          "insecure_recall": 0.0,
+          "insecure_f1": 0.0,
+          "macro_f1": 0.3289,
+          "weighted_f1": 0.3225,
+          "roc_auc": 0.5,
+          "pr_auc": 0.5098,
+          "brier_score": 0.5098,
+          "log_loss": 8.2174,
+          "confusion_matrix": {
+            "tn": 474,
+            "fp": 0,
+            "fn": 493,
+            "tp": 0,
+            "matrix": [
+              [
+                474,
+                0
+              ],
+              [
+                493,
+                0
+              ]
+            ]
+          }
+        },
+        "qemu": {
+          "n": 1750,
+          "accuracy": 0.5743,
+          "insecure_precision": 0.0,
+          "insecure_recall": 0.0,
+          "insecure_f1": 0.0,
+          "macro_f1": 0.3648,
+          "weighted_f1": 0.419,
+          "roc_auc": 0.5,
+          "pr_auc": 0.4257,
+          "brier_score": 0.4257,
+          "log_loss": 6.8617,
+          "confusion_matrix": {
+            "tn": 1005,
+            "fp": 0,
+            "fn": 745,
+            "tp": 0,
+            "matrix": [
+              [
+                1005,
+                0
+              ],
+              [
+                745,
+                0
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "test": {
+      "n": 2717,
+      "accuracy": 0.5444,
+      "insecure_precision": 0.0,
+      "insecure_recall": 0.0,
+      "insecure_f1": 0.0,
+      "macro_f1": 0.3525,
+      "weighted_f1": 0.3837,
+      "roc_auc": 0.5,
+      "pr_auc": 0.4556,
+      "brier_score": 0.4556,
+      "log_loss": 7.3442,
+      "confusion_matrix": {
+        "tn": 1479,
+        "fp": 0,
+        "fn": 1238,
+        "tp": 0,
+        "matrix": [
+          [
+            1479,
+            0
+          ],
+          [
+            1238,
+            0
+          ]
+        ]
+      },
+      "by_project": {
+        "FFmpeg": {
+          "n": 967,
+          "accuracy": 0.4902,
+          "insecure_precision": 0.0,
+          "insecure_recall": 0.0,
+          "insecure_f1": 0.0,
+          "macro_f1": 0.3289,
+          "weighted_f1": 0.3225,
+          "roc_auc": 0.5,
+          "pr_auc": 0.5098,
+          "brier_score": 0.5098,
+          "log_loss": 8.2174,
+          "confusion_matrix": {
+            "tn": 474,
+            "fp": 0,
+            "fn": 493,
+            "tp": 0,
+            "matrix": [
+              [
+                474,
+                0
+              ],
+              [
+                493,
+                0
+              ]
+            ]
+          }
+        },
+        "qemu": {
+          "n": 1750,
+          "accuracy": 0.5743,
+          "insecure_precision": 0.0,
+          "insecure_recall": 0.0,
+          "insecure_f1": 0.0,
+          "macro_f1": 0.3648,
+          "weighted_f1": 0.419,
+          "roc_auc": 0.5,
+          "pr_auc": 0.4257,
+          "brier_score": 0.4257,
+          "log_loss": 6.8617,
+          "confusion_matrix": {
+            "tn": 1005,
+            "fp": 0,
+            "fn": 745,
+            "tp": 0,
+            "matrix": [
+              [
+                1005,
+                0
+              ],
+              [
+                745,
+                0
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  "clean_v120_arch_baseline_on_group_isolated": {
+    "fit_seconds": 143.41,
+    "batch_2717_infer_ms": 11158.05,
+    "validation": {
+      "n": 2717,
+      "accuracy": 0.4615,
+      "insecure_precision": 0.4171,
+      "insecure_recall": 0.4572,
+      "insecure_f1": 0.4362,
+      "macro_f1": 0.4605,
+      "weighted_f1": 0.4626,
+      "roc_auc": 0.4721,
+      "pr_auc": 0.4224,
+      "brier_score": 0.2897,
+      "log_loss": 0.79,
+      "confusion_matrix": {
+        "tn": 688,
+        "fp": 791,
+        "fn": 672,
+        "tp": 566,
+        "matrix": [
+          [
+            688,
+            791
+          ],
+          [
+            672,
+            566
+          ]
+        ]
+      },
+      "by_project": {
+        "FFmpeg": {
+          "n": 967,
+          "accuracy": 0.4664,
+          "insecure_precision": 0.4818,
+          "insecure_recall": 0.6187,
+          "insecure_f1": 0.5417,
+          "macro_f1": 0.4516,
+          "weighted_f1": 0.4533,
+          "roc_auc": 0.4407,
+          "pr_auc": 0.4523,
+          "brier_score": 0.299,
+          "log_loss": 0.8184,
+          "confusion_matrix": {
+            "tn": 146,
+            "fp": 328,
+            "fn": 188,
+            "tp": 305,
+            "matrix": [
+              [
+                146,
+                328
+              ],
+              [
+                188,
+                305
+              ]
+            ]
+          }
+        },
+        "qemu": {
+          "n": 1750,
+          "accuracy": 0.4589,
+          "insecure_precision": 0.3605,
+          "insecure_recall": 0.3503,
+          "insecure_f1": 0.3553,
+          "macro_f1": 0.4445,
+          "weighted_f1": 0.4578,
+          "roc_auc": 0.4654,
+          "pr_auc": 0.3943,
+          "brier_score": 0.2847,
+          "log_loss": 0.7744,
+          "confusion_matrix": {
+            "tn": 542,
+            "fp": 463,
+            "fn": 484,
+            "tp": 261,
+            "matrix": [
+              [
+                542,
+                463
+              ],
+              [
+                484,
+                261
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "test": {
+      "n": 2717,
+      "accuracy": 0.5248,
+      "insecure_precision": 0.482,
+      "insecure_recall": 0.5743,
+      "insecure_f1": 0.5241,
+      "macro_f1": 0.5248,
+      "weighted_f1": 0.5249,
+      "roc_auc": 0.5618,
+      "pr_auc": 0.5375,
+      "brier_score": 0.2649,
+      "log_loss": 0.7304,
+      "confusion_matrix": {
+        "tn": 715,
+        "fp": 764,
+        "fn": 527,
+        "tp": 711,
+        "matrix": [
+          [
+            715,
+            764
+          ],
+          [
+            527,
+            711
+          ]
+        ]
+      },
+      "by_project": {
+        "FFmpeg": {
+          "n": 967,
+          "accuracy": 0.5429,
+          "insecure_precision": 0.54,
+          "insecure_recall": 0.6978,
+          "insecure_f1": 0.6088,
+          "macro_f1": 0.5295,
+          "weighted_f1": 0.5311,
+          "roc_auc": 0.5924,
+          "pr_auc": 0.6292,
+          "brier_score": 0.2529,
+          "log_loss": 0.6998,
+          "confusion_matrix": {
+            "tn": 181,
+            "fp": 293,
+            "fn": 149,
+            "tp": 344,
+            "matrix": [
+              [
+                181,
+                293
+              ],
+              [
+                149,
+                344
+              ]
+            ]
+          }
+        },
+        "qemu": {
+          "n": 1750,
+          "accuracy": 0.5149,
+          "insecure_precision": 0.4379,
+          "insecure_recall": 0.4926,
+          "insecure_f1": 0.4637,
+          "macro_f1": 0.5104,
+          "weighted_f1": 0.5173,
+          "roc_auc": 0.5322,
+          "pr_auc": 0.471,
+          "brier_score": 0.2716,
+          "log_loss": 0.7474,
+          "confusion_matrix": {
+            "tn": 534,
+            "fp": 471,
+            "fn": 378,
+            "tp": 367,
+            "matrix": [
+              [
+                534,
+                471
+              ],
+              [
+                378,
+                367
+              ]
+            ]
+          }
+        }
+      }
+    }
+  }
+}

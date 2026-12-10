@@ -1,0 +1,127 @@
+{
+  "model_name": "Token + Char-Subword + C-Structural TF-IDF + Logistic Regression (C Vulnerability Risk)",
+  "model_version": "1.2.0",
+  "dataset_id": "google/code_x_glue_cc_defect_detection",
+  "supported_language": "C",
+  "test_samples": 2732,
+  "test_class_counts": {
+    "0_secure": 1477,
+    "1_insecure": 1255
+  },
+  "test_metrics": {
+    "dummy_most_frequent": {
+      "accuracy": 0.5406,
+      "precision_weighted": 0.2923,
+      "recall_weighted": 0.5406,
+      "f1_weighted": 0.3794,
+      "insecure_precision": 0.0,
+      "insecure_recall": 0.0,
+      "insecure_f1": 0.0,
+      "roc_auc": 0.5,
+      "pr_auc": 0.4594,
+      "confusion_matrix": {
+        "tn": 1477,
+        "fp": 0,
+        "fn": 1255,
+        "tp": 0,
+        "matrix": [
+          [
+            1477,
+            0
+          ],
+          [
+            1255,
+            0
+          ]
+        ]
+      },
+      "classification_report": {
+        "Secure (0)": {
+          "precision": 0.5406295754026355,
+          "recall": 1.0,
+          "f1-score": 0.7018294131622713,
+          "support": 1477.0
+        },
+        "Insecure (1)": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 1255.0
+        },
+        "accuracy": 0.5406295754026355,
+        "macro avg": {
+          "precision": 0.2703147877013177,
+          "recall": 0.5,
+          "f1-score": 0.35091470658113566,
+          "support": 2732.0
+        },
+        "weighted avg": {
+          "precision": 0.2922803378000339,
+          "recall": 0.5406295754026355,
+          "f1-score": 0.37942973764299953,
+          "support": 2732.0
+        }
+      }
+    },
+    "logistic_regression": {
+      "accuracy": 0.6384,
+      "precision_weighted": 0.6412,
+      "recall_weighted": 0.6384,
+      "f1_weighted": 0.639,
+      "insecure_precision": 0.5987,
+      "insecure_recall": 0.6454,
+      "insecure_f1": 0.6212,
+      "roc_auc": 0.7106,
+      "pr_auc": 0.6812,
+      "confusion_matrix": {
+        "tn": 934,
+        "fp": 543,
+        "fn": 445,
+        "tp": 810,
+        "matrix": [
+          [
+            934,
+            543
+          ],
+          [
+            445,
+            810
+          ]
+        ]
+      },
+      "classification_report": {
+        "Secure (0)": {
+          "precision": 0.6773023930384336,
+          "recall": 0.6323628977657414,
+          "f1-score": 0.65406162464986,
+          "support": 1477.0
+        },
+        "Insecure (1)": {
+          "precision": 0.5986696230598669,
+          "recall": 0.6454183266932271,
+          "f1-score": 0.6211656441717791,
+          "support": 1255.0
+        },
+        "accuracy": 0.6383601756954612,
+        "macro avg": {
+          "precision": 0.6379860080491503,
+          "recall": 0.6388906122294842,
+          "f1-score": 0.6376136344108195,
+          "support": 2732.0
+        },
+        "weighted avg": {
+          "precision": 0.6411808241061125,
+          "recall": 0.6383601756954612,
+          "f1-score": 0.6389501841300973,
+          "support": 2732.0
+        }
+      }
+    }
+  },
+  "artifact_verification": {
+    "verified_load": true,
+    "sample_predicted_class": 1,
+    "sample_secure_probability": 0.246,
+    "sample_insecure_probability": 0.754
+  }
+}

@@ -1,0 +1,38 @@
+# Git & IDE
+.git/
+.gitignore
+.vscode/
+.idea/
+*.md
+
+# Environment secrets (NEVER bake into Docker image)
+.env
+.env.*
+server/.env
+client/.env
+
+# Node dependencies & frontend build (frontend deployed to static host)
+**/node_modules/
+client/
+
+# Ephemeral runtime upload storage & scratch dirs
+server/storage/
+server/tmp/
+sample-test-project/
+sample-test-project.zip
+
+# Heavy ML virtual environments, training datasets, caches & experimental candidates
+ml/.venv/
+ml/**/.venv/
+ml/data/
+ml/**/data/
+ml/**/cache/
+ml/reports/
+ml/artifacts/backups/
+ml/artifacts/candidates/
+ml/artifacts/dummy_baseline_pipeline.joblib
+ml/v2_1/
+ml/v2_2/
+ml/v2_3/
+**/__pycache__/
+*.pyc

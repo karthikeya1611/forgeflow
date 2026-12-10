@@ -1,0 +1,24 @@
+{
+  "name": "forgeflow-server",
+  "version": "0.2.0",
+  "description": "ForgeFlow backend API server with PostgreSQL integration",
+  "private": true,
+  "type": "module",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "db:init": "node src/db/init.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "multer": "^2.5.0",
+    "pg": "^8.16.0",
+    "yauzl": "^3.4.0"
+  }
+}

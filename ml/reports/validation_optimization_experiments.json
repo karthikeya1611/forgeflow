@@ -1,0 +1,395 @@
+{
+  "results": [
+    {
+      "experiment": "1b. Token (1,3) only LR C=1.0",
+      "threshold": 0.5,
+      "accuracy": 0.6314,
+      "insecure_precision": 0.5665,
+      "insecure_recall": 0.6462,
+      "insecure_f1": 0.6037,
+      "macro_f1": 0.6296,
+      "roc_auc": 0.6961,
+      "pr_auc": 0.6327,
+      "confusion_matrix": {
+        "tn": 958,
+        "fp": 587,
+        "fn": 420,
+        "tp": 767
+      }
+    },
+    {
+      "experiment": "1c. Char-WB (3,5) only LR C=1.0",
+      "threshold": 0.5,
+      "accuracy": 0.6471,
+      "insecure_precision": 0.585,
+      "insecure_recall": 0.6462,
+      "insecure_f1": 0.6141,
+      "macro_f1": 0.6445,
+      "roc_auc": 0.7099,
+      "pr_auc": 0.6451,
+      "confusion_matrix": {
+        "tn": 1001,
+        "fp": 544,
+        "fn": 420,
+        "tp": 767
+      }
+    },
+    {
+      "experiment": "1d. v1.1.0 Tok(1,3)+Char(3,5) LR C=1.0",
+      "threshold": 0.5,
+      "accuracy": 0.6475,
+      "insecure_precision": 0.5848,
+      "insecure_recall": 0.6504,
+      "insecure_f1": 0.6159,
+      "macro_f1": 0.6451,
+      "roc_auc": 0.7137,
+      "pr_auc": 0.6538,
+      "confusion_matrix": {
+        "tn": 997,
+        "fp": 548,
+        "fn": 415,
+        "tp": 772
+      }
+    },
+    {
+      "experiment": "1e. Tok(1,3)+Char(3,5)+Struct LR C=1.0",
+      "threshold": 0.5,
+      "accuracy": 0.6537,
+      "insecure_precision": 0.5928,
+      "insecure_recall": 0.6487,
+      "insecure_f1": 0.6195,
+      "macro_f1": 0.6509,
+      "roc_auc": 0.721,
+      "pr_auc": 0.6688,
+      "confusion_matrix": {
+        "tn": 1016,
+        "fp": 529,
+        "fn": 417,
+        "tp": 770
+      }
+    },
+    {
+      "experiment": "2. v1.1.0 Features LR Unweighted C=1.0",
+      "threshold": 0.5,
+      "accuracy": 0.6556,
+      "insecure_precision": 0.6088,
+      "insecure_recall": 0.5796,
+      "insecure_f1": 0.5939,
+      "macro_f1": 0.6474,
+      "roc_auc": 0.7136,
+      "pr_auc": 0.6548,
+      "confusion_matrix": {
+        "tn": 1103,
+        "fp": 442,
+        "fn": 499,
+        "tp": 688
+      }
+    },
+    {
+      "experiment": "3. Tok+Char+Struct LR L2 C=0.25",
+      "threshold": 0.5,
+      "accuracy": 0.6493,
+      "insecure_precision": 0.586,
+      "insecure_recall": 0.6571,
+      "insecure_f1": 0.6195,
+      "macro_f1": 0.6472,
+      "roc_auc": 0.7135,
+      "pr_auc": 0.6536,
+      "confusion_matrix": {
+        "tn": 994,
+        "fp": 551,
+        "fn": 407,
+        "tp": 780
+      }
+    },
+    {
+      "experiment": "3. Tok+Char+Struct LR L2 C=0.5",
+      "threshold": 0.5,
+      "accuracy": 0.6508,
+      "insecure_precision": 0.5883,
+      "insecure_recall": 0.6537,
+      "insecure_f1": 0.6193,
+      "macro_f1": 0.6484,
+      "roc_auc": 0.7199,
+      "pr_auc": 0.6649,
+      "confusion_matrix": {
+        "tn": 1002,
+        "fp": 543,
+        "fn": 411,
+        "tp": 776
+      }
+    },
+    {
+      "experiment": "3. Tok+Char+Struct LR L2 C=1.0",
+      "threshold": 0.5,
+      "accuracy": 0.6537,
+      "insecure_precision": 0.5928,
+      "insecure_recall": 0.6487,
+      "insecure_f1": 0.6195,
+      "macro_f1": 0.6509,
+      "roc_auc": 0.721,
+      "pr_auc": 0.6688,
+      "confusion_matrix": {
+        "tn": 1016,
+        "fp": 529,
+        "fn": 417,
+        "tp": 770
+      }
+    },
+    {
+      "experiment": "3. Tok+Char+Struct LR L2 C=1.25",
+      "threshold": 0.5,
+      "accuracy": 0.6541,
+      "insecure_precision": 0.5931,
+      "insecure_recall": 0.6495,
+      "insecure_f1": 0.62,
+      "macro_f1": 0.6513,
+      "roc_auc": 0.7205,
+      "pr_auc": 0.6686,
+      "confusion_matrix": {
+        "tn": 1016,
+        "fp": 529,
+        "fn": 416,
+        "tp": 771
+      }
+    },
+    {
+      "experiment": "3. Tok+Char+Struct LR L2 C=1.5",
+      "threshold": 0.5,
+      "accuracy": 0.6548,
+      "insecure_precision": 0.5937,
+      "insecure_recall": 0.6512,
+      "insecure_f1": 0.6211,
+      "macro_f1": 0.6521,
+      "roc_auc": 0.7197,
+      "pr_auc": 0.6676,
+      "confusion_matrix": {
+        "tn": 1016,
+        "fp": 529,
+        "fn": 414,
+        "tp": 773
+      }
+    },
+    {
+      "experiment": "3. Tok+Char+Struct LR L2 C=2.0",
+      "threshold": 0.5,
+      "accuracy": 0.6545,
+      "insecure_precision": 0.5928,
+      "insecure_recall": 0.6537,
+      "insecure_f1": 0.6218,
+      "macro_f1": 0.6519,
+      "roc_auc": 0.718,
+      "pr_auc": 0.6663,
+      "confusion_matrix": {
+        "tn": 1012,
+        "fp": 533,
+        "fn": 411,
+        "tp": 776
+      }
+    },
+    {
+      "experiment": "3. Tok+Char+Struct LR L1 C=0.5",
+      "threshold": 0.5,
+      "accuracy": 0.5937,
+      "insecure_precision": 0.529,
+      "insecure_recall": 0.5922,
+      "insecure_f1": 0.5588,
+      "macro_f1": 0.5911,
+      "roc_auc": 0.6479,
+      "pr_auc": 0.5907,
+      "confusion_matrix": {
+        "tn": 919,
+        "fp": 626,
+        "fn": 484,
+        "tp": 703
+      }
+    },
+    {
+      "experiment": "4. SelectKBest chi2 k=30000 + LR C=1.0",
+      "threshold": 0.5,
+      "accuracy": 0.6449,
+      "insecure_precision": 0.5803,
+      "insecure_recall": 0.6605,
+      "insecure_f1": 0.6178,
+      "macro_f1": 0.6431,
+      "roc_auc": 0.7137,
+      "pr_auc": 0.6495,
+      "confusion_matrix": {
+        "tn": 978,
+        "fp": 567,
+        "fn": 403,
+        "tp": 784
+      }
+    },
+    {
+      "experiment": "4. SelectKBest chi2 k=60000 + LR C=1.0",
+      "threshold": 0.5,
+      "accuracy": 0.6475,
+      "insecure_precision": 0.5845,
+      "insecure_recall": 0.6529,
+      "insecure_f1": 0.6168,
+      "macro_f1": 0.6452,
+      "roc_auc": 0.7164,
+      "pr_auc": 0.6566,
+      "confusion_matrix": {
+        "tn": 994,
+        "fp": 551,
+        "fn": 412,
+        "tp": 775
+      }
+    },
+    {
+      "experiment": "5. Tok+Char+Struct CalibratedLinearSVC C=0.1",
+      "threshold": 0.5,
+      "accuracy": 0.6633,
+      "insecure_precision": 0.6233,
+      "insecure_recall": 0.5687,
+      "insecure_f1": 0.5947,
+      "macro_f1": 0.6533,
+      "roc_auc": 0.7207,
+      "pr_auc": 0.665,
+      "confusion_matrix": {
+        "tn": 1137,
+        "fp": 408,
+        "fn": 512,
+        "tp": 675
+      }
+    },
+    {
+      "experiment": "5. Tok+Char+Struct CalibratedLinearSVC C=0.25",
+      "threshold": 0.5,
+      "accuracy": 0.6603,
+      "insecure_precision": 0.6185,
+      "insecure_recall": 0.5695,
+      "insecure_f1": 0.593,
+      "macro_f1": 0.6508,
+      "roc_auc": 0.7198,
+      "pr_auc": 0.665,
+      "confusion_matrix": {
+        "tn": 1128,
+        "fp": 417,
+        "fn": 511,
+        "tp": 676
+      }
+    },
+    {
+      "experiment": "5b. Soft Blend (LR L2 C=1.0 + LinearSVC 0.25)",
+      "threshold": 0.5,
+      "accuracy": 0.6567,
+      "insecure_precision": 0.603,
+      "insecure_recall": 0.6142,
+      "insecure_f1": 0.6085,
+      "macro_f1": 0.6514,
+      "roc_auc": 0.7207,
+      "pr_auc": 0.6674,
+      "confusion_matrix": {
+        "tn": 1065,
+        "fp": 480,
+        "fn": 458,
+        "tp": 729
+      }
+    },
+    {
+      "experiment": "5. Tok+Char+Struct CalibratedLinearSVC C=0.5",
+      "threshold": 0.5,
+      "accuracy": 0.6578,
+      "insecure_precision": 0.6178,
+      "insecure_recall": 0.5569,
+      "insecure_f1": 0.5857,
+      "macro_f1": 0.6471,
+      "roc_auc": 0.7148,
+      "pr_auc": 0.659,
+      "confusion_matrix": {
+        "tn": 1136,
+        "fp": 409,
+        "fn": 526,
+        "tp": 661
+      }
+    },
+    {
+      "experiment": "6. Norm-Deduped Train + Tok+Char+Struct LR C=1.0",
+      "threshold": 0.5,
+      "accuracy": 0.6534,
+      "insecure_precision": 0.5926,
+      "insecure_recall": 0.647,
+      "insecure_f1": 0.6186,
+      "macro_f1": 0.6505,
+      "roc_auc": 0.7212,
+      "pr_auc": 0.6692,
+      "confusion_matrix": {
+        "tn": 1017,
+        "fp": 528,
+        "fn": 419,
+        "tp": 768
+      }
+    },
+    {
+      "experiment": "7a. Threshold(macro-F1) Best LR",
+      "threshold": 0.54,
+      "accuracy": 0.6625,
+      "insecure_precision": 0.6188,
+      "insecure_recall": 0.5813,
+      "insecure_f1": 0.5995,
+      "macro_f1": 0.6539,
+      "roc_auc": 0.721,
+      "pr_auc": 0.6688,
+      "confusion_matrix": {
+        "tn": 1120,
+        "fp": 425,
+        "fn": 497,
+        "tp": 690
+      }
+    },
+    {
+      "experiment": "7b. Threshold(acc) Best LR",
+      "threshold": 0.55,
+      "accuracy": 0.6629,
+      "insecure_precision": 0.6248,
+      "insecure_recall": 0.5611,
+      "insecure_f1": 0.5912,
+      "macro_f1": 0.6522,
+      "roc_auc": 0.721,
+      "pr_auc": 0.6688,
+      "confusion_matrix": {
+        "tn": 1145,
+        "fp": 400,
+        "fn": 521,
+        "tp": 666
+      }
+    },
+    {
+      "experiment": "7a. Threshold(macro-F1) Unweighted LR",
+      "threshold": 0.5,
+      "accuracy": 0.6556,
+      "insecure_precision": 0.6088,
+      "insecure_recall": 0.5796,
+      "insecure_f1": 0.5939,
+      "macro_f1": 0.6474,
+      "roc_auc": 0.7136,
+      "pr_auc": 0.6548,
+      "confusion_matrix": {
+        "tn": 1103,
+        "fp": 442,
+        "fn": 499,
+        "tp": 688
+      }
+    },
+    {
+      "experiment": "7b. Threshold(acc) Unweighted LR",
+      "threshold": 0.51,
+      "accuracy": 0.6567,
+      "insecure_precision": 0.6145,
+      "insecure_recall": 0.5628,
+      "insecure_f1": 0.5875,
+      "macro_f1": 0.6467,
+      "roc_auc": 0.7136,
+      "pr_auc": 0.6548,
+      "confusion_matrix": {
+        "tn": 1126,
+        "fp": 419,
+        "fn": 519,
+        "tp": 668
+      }
+    }
+  ]
+}

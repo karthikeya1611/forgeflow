@@ -1,0 +1,315 @@
+{
+  "memory_profile": {
+    "load_ms": 1473.93,
+    "first_infer_ms": 188.93,
+    "tracemalloc_current_mb": 17.7,
+    "tracemalloc_peak_mb": 33.36,
+    "process_rss_mb": null
+  },
+  "protection_manifest": {
+    "checked_files": 0,
+    "mismatches": []
+  },
+  "error_analysis_and_hybrid": {
+    "primevul_independent_test": {
+      "dataset": "independent_primevul_test",
+      "n": 844,
+      "outcome_counts": {
+        "TP": 303,
+        "FP": 296,
+        "TN": 125,
+        "FN": 120
+      },
+      "outcome_means": {
+        "FN": {
+          "len_chars": 5566.9583,
+          "parse_err": 0.1833,
+          "log_aborting_guards": 1.6593,
+          "log_unguarded_ptr_derefs": 2.6628,
+          "log_unguarded_copy_sink": 0.1348,
+          "log_use_after_free_risk": 0.0506,
+          "log_double_free_risk": 0.0399,
+          "p": 0.4085
+        },
+        "FP": {
+          "len_chars": 5561.5541,
+          "parse_err": 0.223,
+          "log_aborting_guards": 1.272,
+          "log_unguarded_ptr_derefs": 2.4496,
+          "log_unguarded_copy_sink": 0.2192,
+          "log_use_after_free_risk": 0.1065,
+          "log_double_free_risk": 0.0542,
+          "p": 0.5237
+        },
+        "TN": {
+          "len_chars": 5273.448,
+          "parse_err": 0.192,
+          "log_aborting_guards": 1.6349,
+          "log_unguarded_ptr_derefs": 2.6077,
+          "log_unguarded_copy_sink": 0.1146,
+          "log_use_after_free_risk": 0.0508,
+          "log_double_free_risk": 0.0438,
+          "p": 0.4074
+        },
+        "TP": {
+          "len_chars": 5237.8251,
+          "parse_err": 0.231,
+          "log_aborting_guards": 1.1887,
+          "log_unguarded_ptr_derefs": 2.4004,
+          "log_unguarded_copy_sink": 0.218,
+          "log_use_after_free_risk": 0.093,
+          "log_double_free_risk": 0.0546,
+          "p": 0.5267
+        }
+      },
+      "parse_error_count": 182,
+      "parse_error_acc": 0.5165,
+      "clean_parse_count": 662,
+      "clean_parse_acc": 0.5045,
+      "top_decile_insecure_precision": 0.5294,
+      "bottom_decile_insecure_rate": 0.4588,
+      "top_cwe_slices": [
+        {
+          "cwe": "CWE-787",
+          "n": 142,
+          "acc": 0.4789,
+          "recall_insecure": 0.662,
+          "mean_p": 0.4805
+        },
+        {
+          "cwe": "CWE-125",
+          "n": 92,
+          "acc": 0.5,
+          "recall_insecure": 0.6304,
+          "mean_p": 0.4876
+        },
+        {
+          "cwe": "CWE-703",
+          "n": 92,
+          "acc": 0.5109,
+          "recall_insecure": 0.7174,
+          "mean_p": 0.4965
+        },
+        {
+          "cwe": "CWE-476",
+          "n": 76,
+          "acc": 0.5,
+          "recall_insecure": 0.7368,
+          "mean_p": 0.487
+        },
+        {
+          "cwe": "CWE-416",
+          "n": 58,
+          "acc": 0.5,
+          "recall_insecure": 0.4828,
+          "mean_p": 0.4672
+        },
+        {
+          "cwe": "CWE-200",
+          "n": 31,
+          "acc": 0.5806,
+          "recall_insecure": 0.8125,
+          "mean_p": 0.468
+        }
+      ]
+    },
+    "devign_reference_test": {
+      "dataset": "group_isolated_devign_test",
+      "n": 2717,
+      "outcome_counts": {
+        "TP": 775,
+        "FP": 767,
+        "TN": 712,
+        "FN": 463
+      },
+      "outcome_means": {
+        "FN": {
+          "len_chars": 1910.743,
+          "parse_err": 0.0864,
+          "log_aborting_guards": 0.6071,
+          "log_unguarded_ptr_derefs": 1.4076,
+          "log_unguarded_copy_sink": 0.0341,
+          "log_use_after_free_risk": 0.0147,
+          "log_double_free_risk": 0.0035,
+          "p": 0.4035
+        },
+        "FP": {
+          "len_chars": 2139.6284,
+          "parse_err": 0.1617,
+          "log_aborting_guards": 0.7459,
+          "log_unguarded_ptr_derefs": 2.148,
+          "log_unguarded_copy_sink": 0.1572,
+          "log_use_after_free_risk": 0.0768,
+          "log_double_free_risk": 0.0309,
+          "p": 0.4929
+        },
+        "TN": {
+          "len_chars": 2022.8132,
+          "parse_err": 0.0604,
+          "log_aborting_guards": 0.6752,
+          "log_unguarded_ptr_derefs": 1.6132,
+          "log_unguarded_copy_sink": 0.0307,
+          "log_use_after_free_risk": 0.0058,
+          "log_double_free_risk": 0.0025,
+          "p": 0.4011
+        },
+        "TP": {
+          "len_chars": 2082.7303,
+          "parse_err": 0.2594,
+          "log_aborting_guards": 0.6511,
+          "log_unguarded_ptr_derefs": 2.0963,
+          "log_unguarded_copy_sink": 0.1462,
+          "log_use_after_free_risk": 0.0745,
+          "log_double_free_risk": 0.0264,
+          "p": 0.5304
+        }
+      },
+      "parse_error_count": 408,
+      "parse_error_acc": 0.598,
+      "clean_parse_count": 2309,
+      "clean_parse_acc": 0.5383,
+      "top_decile_insecure_precision": 0.7096,
+      "bottom_decile_insecure_rate": 0.3456
+    },
+    "hybrid_triage_smoke": {
+      "combined_triage_tier": "high_priority_review_both_flagged",
+      "triage_summary": "Semgrep matched 1 deterministic rule(s) (0 high/error) and ML risk estimator also scored the function as potentially insecure.",
+      "ml_is_confirmed_vulnerability": false,
+      "ml_prediction": "potentially_insecure",
+      "ml_insecure_probability": 0.5749,
+      "ml_confidence_level": "moderate",
+      "semgrep_finding_count": 1
+    }
+  },
+  "cli_matrix": [
+    {
+      "case": "v21_short_vuln",
+      "returncode": 0,
+      "elapsed_ms": 4573.06,
+      "stderr": "",
+      "output_summary": {
+        "prediction": "potentially_insecure",
+        "predicted_class": 1,
+        "secure_probability": 0.2911,
+        "insecure_probability": 0.7089,
+        "model_version": "2.1.0-rc1",
+        "confidence_level": "high",
+        "parser_status": {
+          "language": "C",
+          "parse_has_error": false,
+          "error_nodes": 0
+        }
+      }
+    },
+    {
+      "case": "v21_short_safe",
+      "returncode": 0,
+      "elapsed_ms": 5268.44,
+      "stderr": "",
+      "output_summary": {
+        "prediction": "potentially_insecure",
+        "predicted_class": 1,
+        "secure_probability": 0.2928,
+        "insecure_probability": 0.7072,
+        "model_version": "2.1.0-rc1",
+        "confidence_level": "high",
+        "parser_status": {
+          "language": "C",
+          "parse_has_error": false,
+          "error_nodes": 0
+        }
+      }
+    },
+    {
+      "case": "v21_long_fn",
+      "returncode": 0,
+      "elapsed_ms": 4074.9,
+      "stderr": "",
+      "output_summary": {
+        "prediction": "potentially_insecure",
+        "predicted_class": 1,
+        "secure_probability": 0.5504,
+        "insecure_probability": 0.4496,
+        "model_version": "2.1.0-rc1",
+        "confidence_level": "low",
+        "parser_status": {
+          "language": "C",
+          "parse_has_error": false,
+          "error_nodes": 0
+        }
+      }
+    },
+    {
+      "case": "v21_cpp_template",
+      "returncode": 0,
+      "elapsed_ms": 3504.88,
+      "stderr": "",
+      "output_summary": {
+        "prediction": "potentially_insecure",
+        "predicted_class": 1,
+        "secure_probability": 0.3991,
+        "insecure_probability": 0.6009,
+        "model_version": "2.1.0-rc1",
+        "confidence_level": "high",
+        "parser_status": {
+          "language": "C++",
+          "parse_has_error": false,
+          "error_nodes": 0
+        }
+      }
+    },
+    {
+      "case": "v21_syntax_error",
+      "returncode": 0,
+      "elapsed_ms": 3558.21,
+      "stderr": "",
+      "output_summary": {
+        "prediction": "potentially_insecure",
+        "predicted_class": 1,
+        "secure_probability": 0.3729,
+        "insecure_probability": 0.6271,
+        "model_version": "2.1.0-rc1",
+        "confidence_level": "high",
+        "parser_status": {
+          "language": "C",
+          "parse_has_error": true,
+          "error_nodes": 2
+        }
+      }
+    },
+    {
+      "case": "v21_empty_stdin",
+      "returncode": 1,
+      "elapsed_ms": 456.93,
+      "stderr": "No JSON input received on stdin.",
+      "output_summary": null
+    },
+    {
+      "case": "v21_malformed_json",
+      "returncode": 1,
+      "elapsed_ms": 415.3,
+      "stderr": "Invalid JSON input: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+      "output_summary": null
+    },
+    {
+      "case": "v21_whitespace_code",
+      "returncode": 1,
+      "elapsed_ms": 430.64,
+      "stderr": "Field 'code' must be a non-empty string.",
+      "output_summary": null
+    },
+    {
+      "case": "v120_default_regression",
+      "returncode": 0,
+      "elapsed_ms": 4034.39,
+      "stderr": "",
+      "output_summary": {
+        "prediction": "potentially_insecure",
+        "predicted_class": 1,
+        "secure_probability": 0.0719,
+        "insecure_probability": 0.9281,
+        "model_version": "1.2.0"
+      }
+    }
+  ]
+}

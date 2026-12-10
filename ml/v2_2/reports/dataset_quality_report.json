@@ -1,0 +1,57 @@
+{
+  "devign_cleaning": {
+    "raw_train_rows": 21719,
+    "removed_braceless_or_trivial_stubs": 360,
+    "removed_breakdown": {
+      "missing_braces": 308,
+      "trivial_lt_12_tokens": 53
+    },
+    "devign_clean_train_rows": 21359,
+    "devign_clean_train_insecure_rate": 0.4482,
+    "devign_high_conf_commit_le5_rows": 13110,
+    "devign_high_conf_insecure_rate": 0.5086,
+    "devign_val_canonical_rows": 2717,
+    "devign_val_singleton_rows": 850
+  },
+  "primevul_cleaning": {
+    "raw_pilot_train_rows": 7152,
+    "primevul_clean_train_rows": 7146,
+    "primevul_clean_val_rows": 929,
+    "pairs_train_stats": {
+      "split": "primevul_pairs_train",
+      "input_rows": 7146,
+      "input_unique_commits": 3344,
+      "verified_semantic_pairs": 2986,
+      "unique_projects_in_pairs": 522,
+      "median_changed_lines": 4.0,
+      "pct_small_patch_le_5_lines": 0.6336,
+      "skipped_commit_reasons": {
+        "not_1v1_commit": 215,
+        "missing_file_match": 143,
+        "whitespace_or_comment_only_diff": 0,
+        "too_short_or_empty": 0
+      }
+    },
+    "pairs_val_stats": {
+      "split": "primevul_pairs_val",
+      "input_rows": 929,
+      "input_unique_commits": 446,
+      "verified_semantic_pairs": 427,
+      "unique_projects_in_pairs": 166,
+      "median_changed_lines": 4.0,
+      "pct_small_patch_le_5_lines": 0.6417,
+      "skipped_commit_reasons": {
+        "not_1v1_commit": 12,
+        "missing_file_match": 7,
+        "whitespace_or_comment_only_diff": 0,
+        "too_short_or_empty": 0
+      }
+    }
+  },
+  "leakage_checks": {
+    "train_vs_val_shared_commits": 0,
+    "pair_train_vs_val_shared_commits": 0,
+    "train_vs_independent_holdout_shared_commits": 0,
+    "val_vs_independent_holdout_shared_commits": 0
+  }
+}

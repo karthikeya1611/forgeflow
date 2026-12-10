@@ -1,0 +1,58 @@
+{
+  "v1.2.0_pipeline": {
+    "path": "ml/artifacts/code_risk_pipeline.joblib",
+    "sha256": "d406a5dd76b777fb10acd8407a57b2de986ca7011bf5c3106d83546b6de8f03a"
+  },
+  "v1.2.0_meta": {
+    "path": "ml/artifacts/model_metadata.json",
+    "sha256": "57d68d8926367c17b9906de95f98ae96d94abb64b803b6faf99a564579d945ff"
+  },
+  "v2.0.0_pipeline": {
+    "path": "ml/artifacts/candidates/v2.0.0/code_risk_pipeline.joblib",
+    "sha256": "ed5f46a827ddae547b749d8928c3971c6f09436a75f0813a9cf61d1f46c4cdd4"
+  },
+  "v2.1.0_pipeline": {
+    "path": "ml/artifacts/candidates/v2.1.0/code_risk_pipeline.joblib",
+    "sha256": "8fec1f29bc6a4cfa8d50867d27a8b565c94f29a0a1de7ef4c38f41fee4db7b20"
+  },
+  "v2.1.0_meta": {
+    "path": "ml/artifacts/candidates/v2.1.0/model_metadata.json",
+    "sha256": "04549ffd7750462096f66a555fd6d942d65f104aa3a3be2e3026d22327a9fb19"
+  },
+  "devign_orig_train": {
+    "path": "ml/data/processed/train.parquet",
+    "sha256": "aeeedd3f3fc53562a18a683b41b923b16daecb00141da1678cf6870057b76e30"
+  },
+  "devign_orig_val": {
+    "path": "ml/data/processed/validation.parquet",
+    "sha256": "391ddb7c262b1e951e58053766e50256fb7bcc6fc9b20352669cc69c9c44618e"
+  },
+  "devign_orig_test": {
+    "path": "ml/data/processed/test.parquet",
+    "sha256": "c5daa4c5ec55b199eceb140cb24622bf4d549af21d70ed7984a4b3c2d11bd2c3"
+  },
+  "devign_gi_train": {
+    "path": "ml/data/processed/group_isolated/train.parquet",
+    "sha256": "e15a0427052a6458e760a13ea25f838f900a2cb1ff9bd81bc3d1e41af1abb100"
+  },
+  "devign_gi_val": {
+    "path": "ml/data/processed/group_isolated/validation.parquet",
+    "sha256": "e6460db8ed5146a0dde2cbc514b59dec0b7b80948216a576083ddfc64473b969"
+  },
+  "devign_gi_test": {
+    "path": "ml/data/processed/group_isolated/test.parquet",
+    "sha256": "6d27607c71371522b12afc295a43c21c9680b510c5fc505802c1f8eadaa2553d"
+  },
+  "pv_train_pilot": {
+    "path": "ml/v2_1/data/primevul_train_pilot.parquet",
+    "sha256": "a7d3cf8cb4a6a69fc799f292472dcc0e91379c69ca241ec919e0b5cb51e2444f"
+  },
+  "pv_valid_pilot": {
+    "path": "ml/v2_1/data/primevul_valid_pilot.parquet",
+    "sha256": "83cd98f7f434d8f1f65040537414c4de5b6ee4ba713791e75cbe891a72be88e6"
+  },
+  "pv_indep_test": {
+    "path": "ml/v2_1/data/independent_primevul_test.parquet",
+    "sha256": "22ef420a0d120cfbbe9f616d16898bc7a23b83f254f18832e1d7d672b00488d4"
+  }
+}

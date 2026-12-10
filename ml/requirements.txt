@@ -1,0 +1,10 @@
+datasets>=2.19.0,<4.0.0
+pandas>=2.2.0,<3.0.0
+numpy>=1.26.4,<3.0.0
+scikit-learn>=1.5.0,<2.0.0
+matplotlib>=3.8.4,<4.0.0
+joblib>=1.4.0,<2.0.0
+scipy>=1.13.0,<2.0.0
+tree-sitter>=0.23.0,<1.0.0
+tree-sitter-c>=0.23.0,<1.0.0
+tree-sitter-cpp>=0.23.0,<1.0.0

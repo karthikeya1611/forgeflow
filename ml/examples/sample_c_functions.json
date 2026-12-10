@@ -1,0 +1,10 @@
+{
+  "c_buffer_copy_example": {
+    "description": "Illustrative C function for testing ml/src/predict.py CLI input format (never executed).",
+    "code": "void copy_user_tag(char *dst, const char *src) {\n    strcpy(dst, src);\n}"
+  },
+  "c_bounded_copy_example": {
+    "description": "Illustrative C function using bounded copy and null checks (never executed).",
+    "code": "int copy_user_tag_safe(char *dst, size_t dst_size, const char *src) {\n    if (!dst || !src || dst_size == 0) {\n        return -1;\n    }\n    snprintf(dst, dst_size, \"%s\", src);\n    return 0;\n}"
+  }
+}

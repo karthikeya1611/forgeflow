@@ -1,0 +1,211 @@
+[
+  {
+    "sample_name": "val_tp_id_20922_FFmpeg",
+    "explanation": {
+      "prediction": "potentially_insecure",
+      "predicted_class": 1,
+      "secure_probability": 0.1048,
+      "insecure_probability": 0.8952,
+      "decision_threshold": 0.43,
+      "confidence_score": 0.8952,
+      "confidence_level": "high",
+      "probability_calibrated": true,
+      "component_probabilities": {
+        "lr_syntax_subtoken": 0.6385,
+        "complement_nb": 0.8677,
+        "lr_structural": 0.9904,
+        "hist_gb_structural": 0.9878
+      },
+      "top_structural_drivers": [
+        {
+          "feature": "avg_line_len",
+          "label": "Average line length",
+          "direction": "risk_increasing",
+          "contribution": 4.019,
+          "raw_value": 49.053,
+          "note": "Dense or packed expressions per line increase parsing/bounds-error surface."
+        },
+        {
+          "feature": "mean_brace_depth",
+          "label": "Mean control-flow nesting depth",
+          "direction": "risk_increasing",
+          "contribution": 1.4317,
+          "raw_value": 6.46,
+          "note": "Sustained nesting depth across the function body."
+        },
+        {
+          "feature": "log_non_empty_lines",
+          "label": "log non empty lines",
+          "direction": "risk_increasing",
+          "contribution": 1.2012,
+          "raw_value": 4.736,
+          "note": "Measured C structural metric."
+        },
+        {
+          "feature": "log_semicolons",
+          "label": "log semicolons",
+          "direction": "risk_increasing",
+          "contribution": 0.7593,
+          "raw_value": 4.454,
+          "note": "Measured C structural metric."
+        },
+        {
+          "feature": "log_char_len",
+          "label": "log char len",
+          "direction": "risk_mitigating",
+          "contribution": -3.1608,
+          "raw_value": 8.64,
+          "note": "Measured C structural metric."
+        },
+        {
+          "feature": "log_loop_count",
+          "label": "Loop constructs (for/while/do)",
+          "direction": "risk_mitigating",
+          "contribution": -0.2482,
+          "raw_value": 2.079,
+          "note": "Loops indexing buffers or advancing pointers require strict termination bounds."
+        },
+        {
+          "feature": "log_logic_ops",
+          "label": "log logic ops",
+          "direction": "risk_mitigating",
+          "contribution": -0.2249,
+          "raw_value": 2.303,
+          "note": "Measured C structural metric."
+        }
+      ],
+      "top_syntax_token_drivers": [
+        {
+          "pattern": "[syntax] -> <VAR> .",
+          "direction": "risk_mitigating",
+          "weight": -0.0101
+        }
+      ],
+      "suspicious_patterns": [
+        "Detected arithmetic (+, *, <<) inside allocation or memory-copy size expression.",
+        "Deep control-flow nesting detected (max brace depth 12)."
+      ],
+      "inference_time_ms": 46.4,
+      "model_version": "2.0.0-rc1",
+      "limitations": [
+        "Trained on Devign (FFmpeg and QEMU C functions only); accuracy on other languages or domains is unverified.",
+        "Operates at single-function scope without inter-procedural, header, or whole-program taint/dataflow analysis.",
+        "ML risk scores are statistical pattern estimates and do NOT constitute verified security findings."
+      ],
+      "disclaimer": "Statistical ML risk estimate only \u2014 pair with Semgrep SAST or manual review to confirm real vulnerabilities."
+    }
+  },
+  {
+    "sample_name": "val_tn_id_15866_qemu",
+    "explanation": {
+      "prediction": "secure",
+      "predicted_class": 0,
+      "secure_probability": 0.7603,
+      "insecure_probability": 0.2397,
+      "decision_threshold": 0.43,
+      "confidence_score": 0.7603,
+      "confidence_level": "high",
+      "probability_calibrated": true,
+      "component_probabilities": {
+        "lr_syntax_subtoken": 0.3848,
+        "complement_nb": 0.2552,
+        "lr_structural": 0.3604,
+        "hist_gb_structural": 0.2766
+      },
+      "top_structural_drivers": [
+        {
+          "feature": "log_char_len",
+          "label": "log char len",
+          "direction": "risk_increasing",
+          "contribution": 2.4906,
+          "raw_value": 5.481,
+          "note": "Measured C structural metric."
+        },
+        {
+          "feature": "avg_line_len",
+          "label": "Average line length",
+          "direction": "risk_increasing",
+          "contribution": 0.3985,
+          "raw_value": 19.0,
+          "note": "Dense or packed expressions per line increase parsing/bounds-error surface."
+        },
+        {
+          "feature": "log_ptr_deref_ops",
+          "label": "Pointer dereferences (-> / *ptr)",
+          "direction": "risk_increasing",
+          "contribution": 0.1421,
+          "raw_value": 0.693,
+          "note": "Frequent pointer indirection raises null-dereference / lifetime risk if unguarded."
+        },
+        {
+          "feature": "identifier_reuse_ratio",
+          "label": "identifier reuse ratio",
+          "direction": "risk_increasing",
+          "contribution": 0.0799,
+          "raw_value": 1.571,
+          "note": "Measured C structural metric."
+        },
+        {
+          "feature": "log_non_empty_lines",
+          "label": "log non empty lines",
+          "direction": "risk_mitigating",
+          "contribution": -1.2539,
+          "raw_value": 1.946,
+          "note": "Measured C structural metric."
+        },
+        {
+          "feature": "log_line_count",
+          "label": "log line count",
+          "direction": "risk_mitigating",
+          "contribution": -1.0744,
+          "raw_value": 2.565,
+          "note": "Measured C structural metric."
+        },
+        {
+          "feature": "log_semicolons",
+          "label": "log semicolons",
+          "direction": "risk_mitigating",
+          "contribution": -0.8987,
+          "raw_value": 0.693,
+          "note": "Measured C structural metric."
+        }
+      ],
+      "top_syntax_token_drivers": [
+        {
+          "pattern": "[syntax] { return <CALL>",
+          "direction": "risk_mitigating",
+          "weight": -0.0258
+        },
+        {
+          "pattern": "[syntax] }",
+          "direction": "risk_mitigating",
+          "weight": -0.0235
+        },
+        {
+          "pattern": "[syntax] ( &",
+          "direction": "risk_increasing",
+          "weight": 0.0235
+        },
+        {
+          "pattern": "[syntax] , <VAR>",
+          "direction": "risk_mitigating",
+          "weight": -0.023
+        },
+        {
+          "pattern": "[syntax] <VAR> , <VAR>",
+          "direction": "risk_mitigating",
+          "weight": -0.0226
+        }
+      ],
+      "suspicious_patterns": [],
+      "inference_time_ms": 39.28,
+      "model_version": "2.0.0-rc1",
+      "limitations": [
+        "Trained on Devign (FFmpeg and QEMU C functions only); accuracy on other languages or domains is unverified.",
+        "Operates at single-function scope without inter-procedural, header, or whole-program taint/dataflow analysis.",
+        "ML risk scores are statistical pattern estimates and do NOT constitute verified security findings."
+      ],
+      "disclaimer": "Statistical ML risk estimate only \u2014 pair with Semgrep SAST or manual review to confirm real vulnerabilities."
+    }
+  }
+]

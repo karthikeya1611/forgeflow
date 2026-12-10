@@ -1,0 +1,110 @@
+{
+  "environment": {
+    "torch": "2.15.0+cpu",
+    "cuda_available": false,
+    "torch_num_threads": 8,
+    "transformers": "5.27.0",
+    "psutil": "7.2.2",
+    "initial_avail_ram_gb": 2.97,
+    "total_ram_gb": 15.65
+  },
+  "sample_count": 36,
+  "models": [
+    {
+      "model_id": "microsoft/graphcodebert-base",
+      "status": "LOADED_AND_VERIFIED",
+      "parameters": 124645632,
+      "param_fp32_mb": 475.49,
+      "cache_disk_mb": 477.03,
+      "local_load_s": 15.4,
+      "ram": {
+        "rss_before_mb": 325.51,
+        "rss_after_load_mb": 925.87,
+        "peak_rss_mb": 1528.92,
+        "rss_delta_mb": 1203.41,
+        "avail_ram_after_gc_gb": 2.19
+      },
+      "tokenization_512": {
+        "sample_count": 36,
+        "min_tokens": 33,
+        "median_tokens": 407.0,
+        "max_tokens": 4705,
+        "truncated_count": 15,
+        "truncated_pct": 0.4167,
+        "long_head_vs_tail_mean_cos": 0.9535
+      },
+      "inference_latency": {
+        "batch1_mean_ms": 697.02,
+        "batch1_median_ms": 749.18,
+        "batch1_p95_ms": 1079.4,
+        "batch8_mean_ms_per_func": 761.08,
+        "est_encode_30k_frozen_minutes": 380.5
+      },
+      "embedding_checks": {
+        "dim": 768,
+        "has_nan_or_inf": false,
+        "repeat_forward_max_abs_diff": 0.0,
+        "unrelated_mean_cosine": 0.8886,
+        "matched_pair_vuln_vs_fix_mean_cosine": 0.9941,
+        "matched_pair_min_cosine": 0.9549
+      },
+      "micro_finetune_timing": {
+        "avail_ram_before_gb": 2.22,
+        "batch_size": 4,
+        "seq_len": 256,
+        "partial_top2_step_ms": 4753.1,
+        "full_12layer_step_ms": 7921.0,
+        "est_1epoch_21k_partial_hours": 7.05,
+        "est_1epoch_21k_full_hours": 11.75
+      }
+    },
+    {
+      "model_id": "microsoft/unixcoder-base",
+      "status": "LOADED_AND_VERIFIED",
+      "parameters": 125929728,
+      "param_fp32_mb": 480.38,
+      "cache_disk_mb": 481.79,
+      "local_load_s": 0.85,
+      "ram": {
+        "rss_before_mb": 1084.68,
+        "rss_after_load_mb": 1094.07,
+        "peak_rss_mb": 1399.4,
+        "rss_delta_mb": 314.72,
+        "avail_ram_after_gc_gb": 1.92
+      },
+      "tokenization_512": {
+        "sample_count": 36,
+        "min_tokens": 27,
+        "median_tokens": 289.0,
+        "max_tokens": 2738,
+        "truncated_count": 14,
+        "truncated_pct": 0.3889,
+        "long_head_vs_tail_mean_cos": 0.7985
+      },
+      "inference_latency": {
+        "batch1_mean_ms": 839.74,
+        "batch1_median_ms": 773.93,
+        "batch1_p95_ms": 1683.26,
+        "batch8_mean_ms_per_func": 982.42,
+        "est_encode_30k_frozen_minutes": 491.2
+      },
+      "embedding_checks": {
+        "dim": 768,
+        "has_nan_or_inf": false,
+        "repeat_forward_max_abs_diff": 0.0,
+        "unrelated_mean_cosine": 0.3702,
+        "matched_pair_vuln_vs_fix_mean_cosine": 0.9545,
+        "matched_pair_min_cosine": 0.6933
+      },
+      "micro_finetune_timing": {
+        "avail_ram_before_gb": 2.28,
+        "batch_size": 4,
+        "seq_len": 256,
+        "partial_top2_step_ms": 4704.6,
+        "full_12layer_step_ms": 7993.1,
+        "est_1epoch_21k_partial_hours": 6.98,
+        "est_1epoch_21k_full_hours": 11.86
+      }
+    }
+  ]
+}

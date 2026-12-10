@@ -1,0 +1,392 @@
+{
+  "step": "Step 5 - Validation Error Analysis (Candidate v2.0.0-rc1)",
+  "overall_validation": {
+    "n": 2717,
+    "threshold": 0.43,
+    "accuracy": 0.5683,
+    "insecure_precision": 0.5234,
+    "insecure_recall": 0.5872,
+    "insecure_f1": 0.5535,
+    "macro_f1": 0.5678,
+    "weighted_f1": 0.5691,
+    "roc_auc": 0.6159,
+    "pr_auc": 0.5931,
+    "brier": 0.2349,
+    "log_loss": 0.6611,
+    "ece": 0.0195,
+    "confusion_matrix": {
+      "tn": 817,
+      "fp": 662,
+      "fn": 511,
+      "tp": 727,
+      "matrix": [
+        [
+          817,
+          662
+        ],
+        [
+          511,
+          727
+        ]
+      ]
+    },
+    "by_project": {
+      "FFmpeg": {
+        "n": 967,
+        "threshold": 0.43,
+        "accuracy": 0.5502,
+        "insecure_precision": 0.5388,
+        "insecure_recall": 0.8174,
+        "insecure_f1": 0.6495,
+        "macro_f1": 0.5109,
+        "weighted_f1": 0.5136,
+        "roc_auc": 0.6087,
+        "pr_auc": 0.6472,
+        "brier": 0.237,
+        "log_loss": 0.6644,
+        "ece": 0.0392,
+        "confusion_matrix": {
+          "tn": 129,
+          "fp": 345,
+          "fn": 90,
+          "tp": 403,
+          "matrix": [
+            [
+              129,
+              345
+            ],
+            [
+              90,
+              403
+            ]
+          ]
+        }
+      },
+      "qemu": {
+        "n": 1750,
+        "threshold": 0.43,
+        "accuracy": 0.5783,
+        "insecure_precision": 0.5055,
+        "insecure_recall": 0.4349,
+        "insecure_f1": 0.4675,
+        "macro_f1": 0.5592,
+        "weighted_f1": 0.5728,
+        "roc_auc": 0.6044,
+        "pr_auc": 0.5498,
+        "brier": 0.2338,
+        "log_loss": 0.6593,
+        "ece": 0.0154,
+        "confusion_matrix": {
+          "tn": 688,
+          "fp": 317,
+          "fn": 421,
+          "tp": 324,
+          "matrix": [
+            [
+              688,
+              317
+            ],
+            [
+              421,
+              324
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "outcome_structural_profiles": {
+    "TP": {
+      "count": 727,
+      "avg_char_len": 2374.2,
+      "avg_prob": 0.532,
+      "means": {
+        "avg_line_len": 16.8334,
+        "log_ptr_deref_ops": 2.7579,
+        "log_array_idx_ops": 1.2633,
+        "log_alloc_calls": 0.1773,
+        "log_free_calls": 0.2059,
+        "log_unsafe_str_buf_calls": 0.0237,
+        "log_null_guards": 0.5036,
+        "max_brace_depth": 3.4993,
+        "log_signed_types": 1.3772,
+        "early_guard_per_call": 0.0864
+      }
+    },
+    "TN": {
+      "count": 817,
+      "avg_char_len": 1486.6,
+      "avg_prob": 0.3705,
+      "means": {
+        "avg_line_len": 14.7582,
+        "log_ptr_deref_ops": 1.623,
+        "log_array_idx_ops": 0.5812,
+        "log_alloc_calls": 0.0318,
+        "log_free_calls": 0.0129,
+        "log_unsafe_str_buf_calls": 0.0013,
+        "log_null_guards": 0.2108,
+        "max_brace_depth": 2.1322,
+        "log_signed_types": 0.64,
+        "early_guard_per_call": 0.0601
+      }
+    },
+    "FP": {
+      "count": 662,
+      "avg_char_len": 2570.3,
+      "avg_prob": 0.4912,
+      "means": {
+        "avg_line_len": 15.5458,
+        "log_ptr_deref_ops": 2.6718,
+        "log_array_idx_ops": 1.2017,
+        "log_alloc_calls": 0.1532,
+        "log_free_calls": 0.1314,
+        "log_unsafe_str_buf_calls": 0.0226,
+        "log_null_guards": 0.4198,
+        "max_brace_depth": 2.9456,
+        "log_signed_types": 1.2544,
+        "early_guard_per_call": 0.0645
+      }
+    },
+    "FN": {
+      "count": 511,
+      "avg_char_len": 1740.6,
+      "avg_prob": 0.3824,
+      "means": {
+        "avg_line_len": 14.4168,
+        "log_ptr_deref_ops": 1.8178,
+        "log_array_idx_ops": 0.5841,
+        "log_alloc_calls": 0.0206,
+        "log_free_calls": 0.0134,
+        "log_unsafe_str_buf_calls": 0.0041,
+        "log_null_guards": 0.3667,
+        "max_brace_depth": 2.2505,
+        "log_signed_types": 0.9602,
+        "early_guard_per_call": 0.0611
+      }
+    }
+  },
+  "by_code_length_bucket": {
+    "<300_short": {
+      "n": 548,
+      "threshold": 0.43,
+      "accuracy": 0.604,
+      "insecure_precision": 0.6871,
+      "insecure_recall": 0.3713,
+      "insecure_f1": 0.4821,
+      "macro_f1": 0.5808,
+      "weighted_f1": 0.5815,
+      "roc_auc": 0.7115,
+      "pr_auc": 0.6998,
+      "brier": 0.2388,
+      "log_loss": 0.6689,
+      "ece": 0.132,
+      "confusion_matrix": {
+        "tn": 230,
+        "fp": 46,
+        "fn": 171,
+        "tp": 101,
+        "matrix": [
+          [
+            230,
+            46
+          ],
+          [
+            171,
+            101
+          ]
+        ]
+      }
+    },
+    "300-1k_med": {
+      "n": 881,
+      "threshold": 0.43,
+      "accuracy": 0.5857,
+      "insecure_precision": 0.5048,
+      "insecure_recall": 0.5664,
+      "insecure_f1": 0.5338,
+      "macro_f1": 0.5805,
+      "weighted_f1": 0.5881,
+      "roc_auc": 0.6172,
+      "pr_auc": 0.5519,
+      "brier": 0.2327,
+      "log_loss": 0.6573,
+      "ece": 0.0245,
+      "confusion_matrix": {
+        "tn": 307,
+        "fp": 205,
+        "fn": 160,
+        "tp": 209,
+        "matrix": [
+          [
+            307,
+            205
+          ],
+          [
+            160,
+            209
+          ]
+        ]
+      }
+    },
+    "1k-3k_long": {
+      "n": 819,
+      "threshold": 0.43,
+      "accuracy": 0.5287,
+      "insecure_precision": 0.4609,
+      "insecure_recall": 0.6628,
+      "insecure_f1": 0.5437,
+      "macro_f1": 0.5282,
+      "weighted_f1": 0.5258,
+      "roc_auc": 0.609,
+      "pr_auc": 0.5843,
+      "brier": 0.2325,
+      "log_loss": 0.6561,
+      "ece": 0.0632,
+      "confusion_matrix": {
+        "tn": 203,
+        "fp": 269,
+        "fn": 117,
+        "tp": 230,
+        "matrix": [
+          [
+            203,
+            269
+          ],
+          [
+            117,
+            230
+          ]
+        ]
+      }
+    },
+    ">3k_very_long": {
+      "n": 469,
+      "threshold": 0.43,
+      "accuracy": 0.5629,
+      "insecure_precision": 0.5684,
+      "insecure_recall": 0.748,
+      "insecure_f1": 0.6459,
+      "macro_f1": 0.5375,
+      "weighted_f1": 0.5446,
+      "roc_auc": 0.601,
+      "pr_auc": 0.657,
+      "brier": 0.2389,
+      "log_loss": 0.668,
+      "ece": 0.0523,
+      "confusion_matrix": {
+        "tn": 77,
+        "fp": 142,
+        "fn": 63,
+        "tp": 187,
+        "matrix": [
+          [
+            77,
+            142
+          ],
+          [
+            63,
+            187
+          ]
+        ]
+      }
+    }
+  },
+  "by_commit_size_tier": {
+    "large_commit_>=50_funcs": {
+      "rows": 940,
+      "unique_commits": 4,
+      "accuracy": 0.6372,
+      "roc_auc": 0.6623,
+      "insecure_rate": 0.3011,
+      "avg_pred_prob": 0.4135
+    },
+    "normal_commit_<50_funcs": {
+      "rows": 1777,
+      "unique_commits": 1161,
+      "accuracy": 0.5318,
+      "roc_auc": 0.5654,
+      "insecure_rate": 0.5374,
+      "avg_pred_prob": 0.4622
+    }
+  },
+  "confidence_zone_accuracy": {
+    "uncertain_band_0.43_0.57_count": 1179,
+    "uncertain_band_accuracy": 0.4818,
+    "decisive_band_count": 1538,
+    "decisive_band_accuracy": 0.6346
+  },
+  "high_confidence_fp_examples": [
+    {
+      "id": 14874,
+      "project": "FFmpeg",
+      "commit_id": "39d0567737cbce35239dddeabe35ae037cecf362",
+      "char_len": 24963,
+      "prob": 0.8779367495765612
+    },
+    {
+      "id": 25242,
+      "project": "FFmpeg",
+      "commit_id": "5a667322f5cb0e77c15891fc06725c19d8f3314f",
+      "char_len": 11534,
+      "prob": 0.799268642732962
+    },
+    {
+      "id": 5923,
+      "project": "FFmpeg",
+      "commit_id": "3cd8aaa2b2e78faf039691e1c31ff4f8d94e3bc6",
+      "char_len": 4696,
+      "prob": 0.7210996060225743
+    },
+    {
+      "id": 8783,
+      "project": "FFmpeg",
+      "commit_id": "3cd8aaa2b2e78faf039691e1c31ff4f8d94e3bc6",
+      "char_len": 5270,
+      "prob": 0.7189583283204898
+    },
+    {
+      "id": 10753,
+      "project": "FFmpeg",
+      "commit_id": "3576b564ec4ffa98402b02b3a69171cefd103eb0",
+      "char_len": 2015,
+      "prob": 0.6817737625586786
+    }
+  ],
+  "high_confidence_fn_examples": [
+    {
+      "id": 26737,
+      "project": "qemu",
+      "commit_id": "60fe637bf0e4d7989e21e50f52526444765c63b4",
+      "char_len": 192,
+      "prob": 0.2686446004846018
+    },
+    {
+      "id": 856,
+      "project": "qemu",
+      "commit_id": "0280b3eb7c0519b43452c05cf51f8777d9e38975",
+      "char_len": 75,
+      "prob": 0.27574741275455394
+    },
+    {
+      "id": 24381,
+      "project": "qemu",
+      "commit_id": "d3f8d37fe2d0c24ec8bac9c94d5b0e2dc09c0d2a",
+      "char_len": 261,
+      "prob": 0.28081000718717986
+    },
+    {
+      "id": 19366,
+      "project": "qemu",
+      "commit_id": "60fe637bf0e4d7989e21e50f52526444765c63b4",
+      "char_len": 88,
+      "prob": 0.2832262990050112
+    },
+    {
+      "id": 2925,
+      "project": "qemu",
+      "commit_id": "60fe637bf0e4d7989e21e50f52526444765c63b4",
+      "char_len": 93,
+      "prob": 0.2835823346380447
+    }
+  ]
+}

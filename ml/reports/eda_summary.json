@@ -1,0 +1,94 @@
+{
+  "dataset_id": "google/code_x_glue_cc_defect_detection",
+  "overall": {
+    "total_samples": 27318,
+    "secure_count": 14858,
+    "insecure_count": 12460,
+    "secure_pct": 54.39,
+    "insecure_pct": 45.61
+  },
+  "splits": {
+    "train": {
+      "split": "train",
+      "sample_count": 21854,
+      "secure_count": 11836,
+      "insecure_count": 10018,
+      "secure_pct": 54.16,
+      "insecure_pct": 45.84,
+      "missing_func_count": 0,
+      "empty_func_count": 0,
+      "invalid_target_count": 0,
+      "duplicate_within_split": 46,
+      "unique_functions": 21808,
+      "char_length": {
+        "mean": 2031.38,
+        "median": 934.5,
+        "min": 26,
+        "max": 142346,
+        "p95": 6925.15
+      },
+      "line_length": {
+        "mean": 113.37,
+        "min": 2,
+        "max": 8131
+      }
+    },
+    "validation": {
+      "split": "validation",
+      "sample_count": 2732,
+      "secure_count": 1545,
+      "insecure_count": 1187,
+      "secure_pct": 56.55,
+      "insecure_pct": 43.45,
+      "missing_func_count": 0,
+      "empty_func_count": 0,
+      "invalid_target_count": 0,
+      "duplicate_within_split": 0,
+      "unique_functions": 2732,
+      "char_length": {
+        "mean": 1982.55,
+        "median": 927.5,
+        "min": 41,
+        "max": 137221,
+        "p95": 7000.35
+      },
+      "line_length": {
+        "mean": 110.26,
+        "min": 2,
+        "max": 7396
+      }
+    },
+    "test": {
+      "split": "test",
+      "sample_count": 2732,
+      "secure_count": 1477,
+      "insecure_count": 1255,
+      "secure_pct": 54.06,
+      "insecure_pct": 45.94,
+      "missing_func_count": 0,
+      "empty_func_count": 0,
+      "invalid_target_count": 0,
+      "duplicate_within_split": 1,
+      "unique_functions": 2731,
+      "char_length": {
+        "mean": 2006.05,
+        "median": 965.5,
+        "min": 28,
+        "max": 142292,
+        "p95": 6498.0
+      },
+      "line_length": {
+        "mean": 113.23,
+        "min": 4,
+        "max": 7726
+      }
+    }
+  },
+  "cross_split_duplicates": {
+    "train_and_validation_unique": 8,
+    "validation_rows_in_train": 8,
+    "train_and_test_unique": 4,
+    "test_rows_in_train": 4,
+    "validation_and_test_unique": 1
+  }
+}

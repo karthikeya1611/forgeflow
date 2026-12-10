@@ -1,0 +1,17 @@
+{
+  "step": "Step 7 - Speed & Artifact Optimization Comparison",
+  "v1.2.0_active": {
+    "artifact_size_mb": 2.077,
+    "load_time_ms": 696.92,
+    "single_item_median_ms": 4.61,
+    "single_item_p95_ms": 12.33,
+    "batch_2717_ms": 9385.69
+  },
+  "v2.0.0_candidate": {
+    "artifact_size_mb": 1.865,
+    "load_time_ms": 258.43,
+    "single_item_median_ms": 13.21,
+    "single_item_p95_ms": 17.83,
+    "batch_2717_ms": 6742.39
+  }
+}

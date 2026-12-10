@@ -1,0 +1,166 @@
+{
+  "phase": "Phase 1 - Dataset Quality & PrimeVul Integration Pilot Audit",
+  "devign_quality_audit": {
+    "devign_train_total": 21719,
+    "devign_train_unique_commits": 9862,
+    "commit_size_tiers": {
+      "singleton_1": 6827,
+      "small_2_5": 6595,
+      "medium_6_20": 4940,
+      "large_gt20": 3357
+    },
+    "trivial_or_stub_lt12_tokens": {
+      "count": 53,
+      "target_0": 33,
+      "target_1_insecure": 20
+    },
+    "trivial_lt12_tokens_in_multi_func_commits": {
+      "count": 50,
+      "target_1_insecure": 20
+    },
+    "missing_braces_incomplete_header_or_macro": 308
+  },
+  "primevul_provenance": {
+    "source": "colin/PrimeVul (mirror of DLVulDet/PrimeVul, ICSE 2025)",
+    "license": "MIT (dataset compilation; underlying snippets retain original OSS repo licenses)",
+    "splits_audited": {
+      "train": {
+        "rows": 7578,
+        "target_counts": {
+          "1": 3789,
+          "0": 3789
+        },
+        "unique_projects": 545,
+        "unique_commits": 3534,
+        "top_10_projects": {
+          "linux": 1519,
+          "ImageMagick": 478,
+          "Chrome": 468,
+          "Android": 251,
+          "qemu": 236,
+          "openssl": 192,
+          "php-src": 186,
+          "linux-2.6": 149,
+          "FFmpeg": 132,
+          "tcpdump": 124
+        },
+        "cpp_extension_rows": 512,
+        "rows_with_cve": 7578,
+        "rows_with_cwe": 7578,
+        "overlap_with_devign": {
+          "same_project_ffmpeg_or_qemu_rows": 368,
+          "shared_commit_ids": 71,
+          "exact_func_overlaps": 0,
+          "norm_nc_overlaps": 42
+        }
+      },
+      "validation": {
+        "rows": 960,
+        "target_counts": {
+          "1": 480,
+          "0": 480
+        },
+        "unique_projects": 176,
+        "unique_commits": 459,
+        "top_10_projects": {
+          "linux": 148,
+          "tensorflow": 116,
+          "gpac": 36,
+          "php-src": 30,
+          "FreeRDP": 30,
+          "ImageMagick": 18,
+          "ImageMagick6": 18,
+          "linux-2.6": 16,
+          "Pillow": 14,
+          "sqlite": 14
+        },
+        "cpp_extension_rows": 182,
+        "rows_with_cve": 960,
+        "rows_with_cwe": 960,
+        "overlap_with_devign": {
+          "same_project_ffmpeg_or_qemu_rows": 18,
+          "shared_commit_ids": 0,
+          "exact_func_overlaps": 0,
+          "norm_nc_overlaps": 1
+        }
+      },
+      "test": {
+        "rows": 870,
+        "target_counts": {
+          "1": 435,
+          "0": 435
+        },
+        "unique_projects": 143,
+        "unique_commits": 423,
+        "top_10_projects": {
+          "tensorflow": 144,
+          "linux": 114,
+          "vim": 76,
+          "gpac": 32,
+          "php-src": 22,
+          "radare2": 20,
+          "pjproject": 18,
+          "ImageMagick": 16,
+          "mruby": 16,
+          "qemu": 14
+        },
+        "cpp_extension_rows": 170,
+        "rows_with_cve": 869,
+        "rows_with_cwe": 870,
+        "overlap_with_devign": {
+          "same_project_ffmpeg_or_qemu_rows": 16,
+          "shared_commit_ids": 1,
+          "exact_func_overlaps": 0,
+          "norm_nc_overlaps": 1
+        }
+      }
+    },
+    "primevul_internal_cross_split": {
+      "train_vs_validation": {
+        "shared_projects_count": 114,
+        "shared_commit_ids": 3,
+        "shared_exact_funcs": 0,
+        "shared_norm_nc_funcs": 3,
+        "db_rows_in_disjoint_projects": 148
+      },
+      "train_vs_test": {
+        "shared_projects_count": 93,
+        "shared_commit_ids": 4,
+        "shared_exact_funcs": 0,
+        "shared_norm_nc_funcs": 0,
+        "db_rows_in_disjoint_projects": 150
+      },
+      "validation_vs_test": {
+        "shared_projects_count": 55,
+        "shared_commit_ids": 0,
+        "shared_exact_funcs": 0,
+        "shared_norm_nc_funcs": 0,
+        "db_rows_in_disjoint_projects": 238
+      }
+    }
+  },
+  "clean_pilot_artifacts_saved": {
+    "primevul_train_pilot_rows": 7152,
+    "primevul_train_pilot_targets": {
+      "1": 3578,
+      "0": 3574
+    },
+    "primevul_valid_pilot_rows": 929,
+    "primevul_valid_pilot_targets": {
+      "1": 467,
+      "0": 462
+    },
+    "independent_primevul_test_rows": 844,
+    "independent_primevul_test_targets": {
+      "1": 423,
+      "0": 421
+    },
+    "independent_test_repo_disjoint_rows": 120,
+    "independent_test_repo_disjoint_targets": {
+      "1": 61,
+      "0": 59
+    },
+    "independent_test_unique_repos": 139,
+    "independent_test_disjoint_repos_count": 44
+  }
+}
