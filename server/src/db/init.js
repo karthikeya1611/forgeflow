@@ -41,6 +41,31 @@ async function initializeDatabase() {
     return;
   }
 
+  let parsedUrl;
+  try {
+    parsedUrl = new URL(env.databaseUrl);
+  } catch {
+    console.error(
+      'Database initialization aborted: DATABASE_URL is not a valid postgresql:// URI (remove any extra command text such as "psql" or quotes).'
+    );
+    process.exitCode = 1;
+    return;
+  }
+
+  const targetHost = parsedUrl.hostname || '(missing)';
+  const targetDb = parsedUrl.pathname.replace(/^\/+/, '') || '(default)';
+  console.log(
+    `[DB Init] DATABASE_URL exists: true | Host: ${targetHost} | Database: ${targetDb} | SSL enabled: ${env.databaseSsl}`
+  );
+
+  if (!parsedUrl.hostname || parsedUrl.hostname === 'base') {
+    console.error(
+      'Database initialization aborted: invalid PostgreSQL hostname extracted from DATABASE_URL.'
+    );
+    process.exitCode = 1;
+    return;
+  }
+
   const schemaPath = path.join(__dirname, 'schema.sql');
   const schemaSql = await readFile(schemaPath, 'utf8');
   const migrationFiles = await loadMigrationFiles();

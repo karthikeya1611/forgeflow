@@ -27,10 +27,22 @@ function parseClientOrigins(rawValue) {
   return raw.length > 0 ? raw : ['http://localhost:5173'];
 }
 
+function normalizeDatabaseUrl(rawValue) {
+  let cleaned = stripSurroundingQuotes(rawValue);
+  if (!cleaned) return '';
+
+  // Handle pasted CLI snippets like `psql 'postgresql://...'` or `DATABASE_URL="postgresql://..."`
+  const uriMatch = cleaned.match(/(?:postgres|postgresql):\/\/[^\s'"]+/i);
+  if (uriMatch) {
+    cleaned = uriMatch[0];
+  }
+  return cleaned;
+}
+
 const rawClientOriginEnv =
   process.env.CLIENT_ORIGIN || process.env.CLIENT_URL || '';
 const clientOrigins = parseClientOrigins(rawClientOriginEnv);
-const databaseUrl = stripSurroundingQuotes(process.env.DATABASE_URL);
+const databaseUrl = normalizeDatabaseUrl(process.env.DATABASE_URL);
 const databaseSsl =
   stripSurroundingQuotes(process.env.DATABASE_SSL).toLowerCase() === 'true' ||
   /sslmode=(?:require|verify-ca|verify-full)/i.test(databaseUrl);
