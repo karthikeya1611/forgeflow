@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: forgeflow-backend
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: DATABASE_SSL
+        value: "true"
+      - key: DATABASE_URL
+        sync: false
+      - key: CLIENT_ORIGIN
+        sync: false
+      - key: SEMGREP_CONFIG
+        value: p/security-audit
+      - key: SEMGREP_TIMEOUT_MS
+        value: "120000"
+      - key: ML_PYTHON_BIN
+        value: /app/ml/.venv/bin/python
+      - key: AI_PROVIDER
+        value: openai_compatible
+      - key: AI_BASE_URL
+        value: https://generativelanguage.googleapis.com/v1beta/openai/
+      - key: AI_API_KEY
+        sync: false
+      - key: AI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: AI_TIMEOUT_MS
+        value: "120000"
+      - key: AI_RETRY_ATTEMPTS
+        value: "1"
