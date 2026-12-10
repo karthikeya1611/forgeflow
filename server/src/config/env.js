@@ -28,7 +28,10 @@ function parseClientOrigins(rawValue) {
 }
 
 function normalizeDatabaseUrl(rawValue) {
-  let cleaned = stripSurroundingQuotes(rawValue);
+  let cleaned = stripSurroundingQuotes(rawValue)
+    .replace(/\x1B\[[0-9;?]*[ -/]*[@-~]/g, '')
+    .replace(/[\x00-\x1F\x7F]/g, '')
+    .trim();
   if (!cleaned) return '';
 
   // Handle pasted CLI snippets like `psql 'postgresql://...'` or `DATABASE_URL="postgresql://..."`

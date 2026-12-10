@@ -152,7 +152,37 @@ async function initializeDatabase() {
     if (missingTables.length > 0) {
       console.error(`[DB Init] Missing expected tables: ${missingTables.join(', ')}`);
       process.exitCode = 1;
+      return;
     }
+
+    const colRes = await client.query(
+      `
+        SELECT table_name, COUNT(*)::int AS column_count
+        FROM information_schema.columns
+        WHERE table_schema = 'public'
+          AND table_name = ANY($1::text[])
+        GROUP BY table_name
+        ORDER BY table_name
+      `,
+      [REQUIRED_TABLES]
+    );
+    const fkRes = await client.query(
+      `
+        SELECT COUNT(*)::int AS fk_count
+        FROM information_schema.table_constraints
+        WHERE table_schema = 'public'
+          AND constraint_type = 'FOREIGN KEY'
+      `
+    );
+    const accessCounts = {};
+    for (const tableName of REQUIRED_TABLES) {
+      const cnt = await client.query(`SELECT COUNT(*)::int AS n FROM ${tableName}`);
+      accessCounts[tableName] = cnt.rows[0].n;
+    }
+    console.log(
+      `[DB Init] Schema verified: columns=${colRes.rows.map((r) => `${r.table_name}(${r.column_count})`).join(', ')} | foreign_keys=${fkRes.rows[0].fk_count} | accessible=true`
+    );
+    console.log(`[DB Init] Row counts: ${JSON.stringify(accessCounts)}`);
   } catch (err) {
     await client.query('ROLLBACK').catch(() => {});
     console.error('Database initialization failed:', err.message);
