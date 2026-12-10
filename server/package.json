@@ -12,7 +12,7 @@
     "start": "node src/index.js",
     "dev": "node --watch src/index.js",
     "db:init": "node src/db/init.js",
-    "db:neon": "powershell -NoProfile -ExecutionPolicy Bypass -File src/db/neon-init.ps1"
+    "db:neon": "node src/db/neon-setup.js"
   },
   "dependencies": {
     "cors": "^2.8.5",
