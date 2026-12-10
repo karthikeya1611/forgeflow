@@ -4,9 +4,31 @@ import { AppError } from '../middleware/errorHandler.js';
 
 const { Pool } = pg;
 
+export function hasPlaceholderPassword(url) {
+  if (!url) return false;
+  if (
+    /YOUR_PASSWORD|YOUR-PASSWORD|<password>|\[YOUR-PASSWORD\]|\[password\]/i.test(
+      url
+    )
+  ) {
+    return true;
+  }
+  try {
+    const parsed = new URL(url);
+    const isLocal =
+      parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1';
+    if (!isLocal && (!parsed.password || /^\*{3,}$/.test(parsed.password))) {
+      return true;
+    }
+  } catch {
+    return false;
+  }
+  return false;
+}
+
 function hasUsableDatabaseUrl(url) {
   if (!url) return false;
-  return !url.includes('YOUR_PASSWORD');
+  return !hasPlaceholderPassword(url);
 }
 
 const pool = new Pool({
