@@ -44,7 +44,16 @@ function normalizeDatabaseUrl(rawValue) {
 
 const rawClientOriginEnv =
   process.env.CLIENT_ORIGIN || process.env.CLIENT_URL || '';
-const clientOrigins = parseClientOrigins(rawClientOriginEnv);
+const renderExternalUrl = stripSurroundingQuotes(
+  process.env.RENDER_EXTERNAL_URL
+).replace(/\/+$/, '');
+const parsedOrigins = parseClientOrigins(rawClientOriginEnv);
+const clientOrigins = Array.from(
+  new Set([
+    ...parsedOrigins,
+    ...(renderExternalUrl ? [renderExternalUrl] : []),
+  ])
+);
 const databaseUrl = normalizeDatabaseUrl(process.env.DATABASE_URL);
 const databaseSsl =
   stripSurroundingQuotes(process.env.DATABASE_SSL).toLowerCase() === 'true' ||
@@ -55,7 +64,7 @@ export const env = {
   nodeEnv: process.env.NODE_ENV || 'development',
   clientOrigin: clientOrigins[0],
   clientOrigins,
-  hasExplicitClientOrigin: Boolean(rawClientOriginEnv.trim()),
+  hasExplicitClientOrigin: Boolean(rawClientOriginEnv.trim() || renderExternalUrl),
   databaseUrl,
   databaseSsl,
   mlPythonBin: process.env.ML_PYTHON_BIN || '',

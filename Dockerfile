@@ -1,7 +1,17 @@
-# ForgeFlow Backend + Python ML + Semgrep Production Container
+# ForgeFlow Full-Stack (Frontend + Express Backend + Python ML + Semgrep) Production Container
 # Multi-runtime image: Node.js 20 LTS + Python 3.12 + scikit-learn/Tree-sitter + Semgrep CLI
 
 FROM node:20-bookworm-slim AS node_runtime
+
+# 0. Build React/Vite production frontend (defaults to same-origin /api)
+FROM node_runtime AS client_builder
+WORKDIR /app/client
+COPY client/package.json client/package-lock.json ./
+RUN npm ci
+COPY client/index.html client/vite.config.js ./
+COPY client/public ./public
+COPY client/src ./src
+RUN npm run build
 
 FROM python:3.12-slim-bookworm
 
@@ -45,7 +55,8 @@ COPY server/package.json server/package-lock.json /app/server/
 WORKDIR /app/server
 RUN npm ci --omit=dev
 
-# 3. Copy backend source and production ML inference scripts + v1.2.0 artifacts
+# 3. Copy built frontend bundle, backend source, and production ML inference scripts + v1.2.0 artifacts
+COPY --from=client_builder /app/client/dist /app/client/dist
 COPY server/src /app/server/src
 COPY ml/src /app/ml/src
 COPY ml/artifacts/code_risk_pipeline.joblib /app/ml/artifacts/code_risk_pipeline.joblib

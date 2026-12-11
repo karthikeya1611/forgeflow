@@ -11,9 +11,10 @@
 server/.env
 client/.env
 
-# Node dependencies & frontend build (frontend deployed to static host)
+# Node dependencies & local frontend build artifacts (rebuilt cleanly inside Docker)
 **/node_modules/
-client/
+client/dist/
+client/.env*
 
 # Ephemeral runtime upload storage & scratch dirs
 server/storage/
