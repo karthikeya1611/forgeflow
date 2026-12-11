@@ -90,18 +90,24 @@ function runInitWithInMemoryEnv(connectionUri) {
 function openBrowserUrl(url) {
   try {
     if (process.platform === 'win32') {
-      spawn('cmd', ['/c', 'start', '', url], {
-        detached: true,
-        stdio: 'ignore',
-        windowsHide: true,
-      }).unref();
+      // Use PowerShell Start-Process (ShellExecute) without hiding the launched browser window
+      spawn(
+        'powershell.exe',
+        ['-NoProfile', '-Command', `Start-Process -FilePath '${url}'`],
+        {
+          detached: true,
+          stdio: 'ignore',
+          windowsHide: true,
+        }
+      ).unref();
     } else if (process.platform === 'darwin') {
       spawn('open', [url], { detached: true, stdio: 'ignore' }).unref();
     } else {
       spawn('xdg-open', [url], { detached: true, stdio: 'ignore' }).unref();
     }
-  } catch {
-    // Non-fatal: URL is still printed to stdout
+    console.log(`[Neon Setup] Browser launch triggered for ${url}`);
+  } catch (err) {
+    console.warn(`[Neon Setup] Could not auto-open browser: ${err.message}`);
   }
 }
 
