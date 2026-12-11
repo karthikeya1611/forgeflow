@@ -8,7 +8,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const INIT_SCRIPT = path.join(__dirname, 'init.js');
 
-const IDLE_TIMEOUT_MS = 5 * 60 * 1000;
+const IDLE_TIMEOUT_MS = 15 * 60 * 1000;
 const csrfToken = crypto.randomBytes(24).toString('hex');
 
 function normalizeConnectionUri(rawValue) {
@@ -269,6 +269,9 @@ const server = http.createServer(async (req, res) => {
     try {
       const parsedBody = JSON.parse(body);
       rawConn = String(parsedBody?.connectionString || '');
+      if (parsedBody && typeof parsedBody === 'object') {
+        parsedBody.connectionString = '';
+      }
       body = '';
 
       const normalized = normalizeConnectionUri(rawConn);
